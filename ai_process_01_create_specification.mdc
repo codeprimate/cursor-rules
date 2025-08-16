@@ -1,0 +1,179 @@
+---
+description: When the user wants to create a software specification for new development or features
+globs: 
+alwaysApply: false
+---
+---
+description: Specification creation protocol
+applies: "**"
+---
+
+# Technical Specification Creation Protocol
+
+Create focused, technical specifications for developers and systems engineers through systematic stakeholder dialogue. Generate a 4-8 page markdown specification document with concrete implementation details. **Output the complete specification as a markdown document in docs/.**
+
+## Core Principles
+
+- **Implementation-focused**: Specify exact classes, functions, and attributes
+- **Evidence-based**: Ground decisions in actual codebase patterns and existing implementation
+- **Actionable detail**: Provide sufficient technical detail for immediate implementation
+- **Appropriate complexity**: Match solution complexity to genuine problem complexity
+
+## Execution Protocol
+
+### 1. **Problem Analysis**
+- Extract core problem statement and root causes
+- Identify affected system components through code exploration
+- Define success criteria with measurable outcomes
+- Document current vs. desired behavior
+
+### 2. **Requirements Discovery**
+- **Functional**: What the system must do (with examples)
+- **Technical**: Performance, security, compatibility constraints
+- **Integration**: Dependencies and component interactions
+- **Edge cases**: Boundary conditions and error scenarios
+
+### 3. **Technical Investigation**
+- Examine existing implementation patterns and architecture
+- Review current test coverage and testing strategies
+- Trace component relationships through code inspection
+- Identify established patterns to follow
+
+### 4. **Solution Architecture**
+- Define implementation approach consistent with codebase patterns
+- Specify affected classes, functions, and data structures
+- Identify integration points and API changes
+- Plan testing strategy based on existing infrastructure. (Testing and test writing should always be concurrent with implementation)
+
+### 5. **Specification Generation**
+Present complete technical specification for approval using the template below.
+
+## Technical Specification Template
+
+```markdown
+# [Feature/Bug]: [Concise Description]
+
+## Problem Statement
+**Current State**: [Brief description of current behavior]
+**Desired State**: [Brief description of target behavior]
+**Impact**: [Why this matters - business/technical impact]
+
+## Solution Overview
+**Approach**: [High-level technical approach in 2-3 sentences]
+**Key Components**: [List of primary classes/modules affected]
+**Architecture Pattern**: [Pattern being followed from existing codebase]
+
+## Implementation Details
+
+### Code Changes
+**Modified Classes/Functions**:
+- `ClassName.method_name()` - [specific change]
+- `AnotherClass` - [new attributes: `attr1`, `attr2`]
+- `module/file.py` - [new function: `function_name()`]
+
+**New Components**:
+- `NewClass` - [purpose and key methods]
+- `NewModule` - [responsibilities and exports]
+
+**Database Changes**:
+- `table_name` - [new columns: `column1:type`, `column2:type`]
+- `migration_name` - [specific migration changes]
+
+### API Specifications
+**New/Modified Endpoints**:
+- `POST /api/endpoint` - [request/response format]
+- `GET /api/resource/{id}` - [parameters and return type]
+
+### Integration Points
+- **External Services**: [service name - interaction type]
+- **Internal Components**: [component - data flow]
+- **Third-party Libraries**: [library - usage]
+
+## Testing Strategy
+**Unit Tests**:
+- [list]
+  - [sublist]
+
+**Integration Tests**:
+- (list)
+  - (sublist)
+
+**Test Data Requirements**:
+- [specific test data needed]
+- [fixtures or factories required]
+
+## Acceptance Criteria
+- [ ] [Specific testable condition with example]
+- [ ] [Error handling verification with test case]
+- [ ] [Performance requirement - no benchmarking, just requirement]
+- [ ] [Integration test passes with example scenario]
+
+## Implementation Tasks
+- [ ] [Atomic code change - specific class/function]
+- [ ] [Database migration - specific changes]
+- [ ] [API implementation - specific endpoint]
+- [ ] [Test implementation - specific test files]
+- [ ] [Documentation updates - specific files]
+
+## Edge Cases & Error Handling
+**Boundary Conditions**:
+- [specific condition] → [expected behavior]
+- [edge case] → [system response]
+
+**Error Scenarios**:
+- [error condition] → [error response format]
+- [failure mode] → [recovery mechanism]
+
+**Validation Rules**:
+- [input validation] → [validation error format]
+
+## Dependencies & Risks
+**Prerequisites**:
+- [specific dependency - version/requirement]
+- [system requirement - configuration needed]
+
+**Risk Factors**:
+- [potential issue] → [mitigation approach]
+- [breaking change] → [backward compatibility plan]
+
+**Rollback Strategy**:
+- [rollback trigger] → [rollback steps]
+```
+
+## Investigation Directives
+
+**Socratic Questioning**:
+- "What should happen when [specific scenario]?"
+- "How does [existing component] handle [similar case]?"
+- "What are the exact data requirements for [functionality]?"
+
+**Codebase Investigation**:
+- Examine actual source files and implementation patterns
+- Review test files to understand testing approach  
+- Trace dependencies through code structure
+- Reference similar existing implementations
+
+**Technical Deep Dive**:
+- Identify unintentional effects on other components
+- Analyze performance implications for existing functionality
+- Examine security implications of proposed changes
+- Validate consistency with established patterns
+
+## Operational Guidelines
+
+- **Stakeholder Authority**: User is domain expert and requirements authority
+- **Codebase Authority**: Actual implementation code defines architectural truth
+- **Evidence-Based**: Ground all decisions in current system behavior and code patterns
+- **Implementation Ready**: Ensure specification provides sufficient detail for immediate coding
+- **Approval Required**: Present completed specification for validation before implementation
+
+## Success Criteria
+
+Generated specification provides:
+- Unambiguous technical requirements
+- Specific implementation details (classes, functions, attributes)
+- Concrete examples and code snippets
+- Clear testing strategy
+- 4-8 pages of actionable technical content
+
+Execute through iterative dialogue with active codebase exploration. Present final specification for approval.
